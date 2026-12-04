@@ -289,6 +289,29 @@ export default function ComercioPage() {
               </div>
             )}
 
+            {/* Tienda online — prominente cuando hay website_url */}
+            {comercio.website_url && !comercio.cupon_codigo && (
+              <div className="mt-4 rounded-[24px] overflow-hidden" style={{ background: 'linear-gradient(135deg, #e8f5ed 0%, #d4eddf 100%)', border: '1.5px solid #b8dfc8' }}>
+                <div className="p-5">
+                  <div className="flex items-center gap-2 mb-2">
+                    <Globe size={14} weight="fill" className="text-[#1d5c3a]" />
+                    <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#1d5c3a]">Tienda online</span>
+                  </div>
+                  <p className="font-extrabold text-[#0d1a12] text-[20px] leading-tight mb-1">Comprá directo en la web</p>
+                  <p className="text-[#3d5447] text-[13px] mb-4 leading-relaxed">El {comercio.descuento}% OFF aplica en toda la tienda. Sin código ni pasos extra.</p>
+                  <a
+                    href={comercio.website_url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-center gap-2.5 bg-[#1d5c3a] hover:bg-[#236b43] text-white font-extrabold text-[15px] py-4 rounded-2xl transition-colors shadow-sm"
+                  >
+                    <Globe size={18} weight="fill" />
+                    {comercio.website_url.replace(/^https?:\/\//, '').replace(/\/$/, '')}
+                  </a>
+                </div>
+              </div>
+            )}
+
             {/* Info (solo si NO tiene sucursales, que tienen su propio detalle en el popup) */}
             {!hasSucursales && (
               <div className="mt-5 bg-white rounded-[20px] border border-[#e3ebe6] divide-y divide-[#eef3f0] overflow-hidden">
@@ -458,6 +481,10 @@ export default function ComercioPage() {
             >
               <Storefront size={16} weight="fill" /> Ver sucursales
             </button>
+          ) : comercio.website_url ? (
+            <a href={comercio.website_url} target="_blank" rel="noopener noreferrer" className="flex-1 flex items-center justify-center gap-2 bg-[#1d5c3a] hover:bg-[#236b43] text-white font-bold text-sm h-12 rounded-2xl transition-colors">
+              <Globe size={16} weight="fill" /> Ir a la tienda
+            </a>
           ) : (
             <a href={mapsExternalUrl} target="_blank" rel="noopener noreferrer" className="flex-1 flex items-center justify-center gap-2 bg-[#1d5c3a] hover:bg-[#236b43] text-white font-bold text-sm h-12 rounded-2xl transition-colors">
               <NavigationArrow size={16} weight="fill" /> Cómo llegar
@@ -468,11 +495,18 @@ export default function ComercioPage() {
               <InstagramLogo size={20} weight="regular" />
             </a>
           )}
-          {comercio.website_url && (
-            <a href={comercio.website_url} target="_blank" rel="noopener noreferrer" className="w-12 h-12 flex items-center justify-center bg-white border border-[#e3ebe6] text-[#14201a] rounded-2xl hover:bg-[#f5f7f6] transition-colors" aria-label="Sitio web">
-              <Globe size={20} weight="regular" />
-            </a>
-          )}
+          {!cupones && !hasSucursales && comercio.website_url
+            ? (hasDireccion && (
+                <a href={mapsExternalUrl} target="_blank" rel="noopener noreferrer" className="w-12 h-12 flex items-center justify-center bg-white border border-[#e3ebe6] text-[#14201a] rounded-2xl hover:bg-[#f5f7f6] transition-colors" aria-label="Cómo llegar">
+                  <NavigationArrow size={20} weight="regular" />
+                </a>
+              ))
+            : (comercio.website_url && (
+                <a href={comercio.website_url} target="_blank" rel="noopener noreferrer" className="w-12 h-12 flex items-center justify-center bg-white border border-[#e3ebe6] text-[#14201a] rounded-2xl hover:bg-[#f5f7f6] transition-colors" aria-label="Sitio web">
+                  <Globe size={20} weight="regular" />
+                </a>
+              ))
+          }
           <button onClick={handleShare} className="w-12 h-12 flex items-center justify-center bg-white border border-[#e3ebe6] text-[#14201a] rounded-2xl hover:bg-[#f5f7f6] transition-colors" aria-label="Compartir">
             {shared ? <Check size={20} weight="bold" className="text-[#25a35f]" /> : <ShareNetwork size={20} weight="regular" />}
           </button>
