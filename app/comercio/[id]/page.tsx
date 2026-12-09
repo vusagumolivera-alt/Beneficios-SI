@@ -325,6 +325,8 @@ export default function ComercioPage() {
                         </li>
                       ))}
                     </ol>
+                  ) : comercio.cupon_codigo ? (
+                    'Hacé tu compra en la web, ingresá el código al finalizar y el descuento se aplica automáticamente.'
                   ) : (
                     'Presentá tu credencial municipal o contrato de trabajo al momento de pagar.'
                   )}
